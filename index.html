@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Cricket Farm - ระบบตู้เลี้ยงจิ้งหรีดอัตโนมัติด้วย IoT</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#10B981', // Emerald 500
+                        secondary: '#047857', // Emerald 700
+                        dark: '#111827',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Header / Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center text-xl shadow-lg">
+                        <i class="fa-solid fa-bug"></i>
+                    </div>
+                    <span class="font-bold text-xl text-secondary">Smart Cricket Farm</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#abstract" class="text-gray-600 hover:text-primary transition font-medium">ภาพรวม</a>
+                    <a href="#methodology" class="text-gray-600 hover:text-primary transition font-medium">วิธีดำเนินการ</a>
+                    <a href="#results" class="text-gray-600 hover:text-primary transition font-medium">ผลการวิจัย</a>
+                    <a href="#team" class="text-gray-600 hover:text-primary transition font-medium">คณะผู้วิจัย</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden relative">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white animate-fade-in-up">
+                    <span class="inline-block py-1 px-3 rounded-full bg-white/20 text-sm font-semibold mb-6 backdrop-blur-sm">
+                        <i class="fa-solid fa-microchip mr-2"></i> งานวิจัยและพัฒนา (R&D)
+                    </span>
+                    <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-6">
+                        การประยุกต์ใช้เทคโนโลยี IoT <br>
+                        <span class="text-emerald-300">ในการพัฒนาตู้เลี้ยงจิ้งหรีดอัตโนมัติ</span>
+                    </h1>
+                    <p class="text-lg text-emerald-50 mb-8 leading-relaxed opacity-90">
+                        นวัตกรรมเพื่อกลุ่มเกษตรกร ชุมชนบ้านหนองใหญ่ จังหวัดบุรีรัมย์ ควบคุมอุณหภูมิและความชื้นผ่านสมาร์ทโฟน ลดภาระแรงงานและเพิ่มคุณภาพผลผลิตอย่างยั่งยืน
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#abstract" class="px-8 py-4 bg-white text-secondary font-bold rounded-lg shadow-lg hover:bg-gray-50 hover:scale-105 transition-all duration-300">
+                            อ่านงานวิจัยฉบับเต็ม <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="relative animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <!-- Hero Image extracted from research doc -->
+                    <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 relative group">
+                        <img src="images/img_31.jpeg" alt="Smart Cricket Farm Cabinet" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-700" onerror="this.src='https://images.unsplash.com/photo-1595054225435-08e1b6f00a40?q=80&w=800&auto=format&fit=crop'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">ควบคุมอุณหภูมิ</p>
+                            <p class="font-bold text-gray-900">25-35 °C</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abstract Section -->
+    <section id="abstract" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">ภาพรวมงานวิจัย (Abstract)</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">วัตถุประสงค์</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        เพื่อสร้างองค์ความรู้ ออกแบบและพัฒนาตู้เลี้ยงจิ้งหรีดอัตโนมัติด้วยเทคโนโลยี IoT รวมถึงถ่ายทอดเทคโนโลยีให้กับเกษตรกรชุมชนบ้านหนองใหญ่ และประเมินประสิทธิภาพ
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">การดำเนินงาน</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        การวิจัยและพัฒนา (R&D) เชิงปฏิบัติการแบบมีส่วนร่วม (PAR) โดยนำบอร์ด NodeMCU ESP8266 และเซนเซอร์ DHT11 มาประยุกต์ใช้ในการวัดและควบคุมสภาพแวดล้อมตู้เลี้ยง
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">ผลลัพธ์ที่โดดเด่น</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        ระบบสามารถรักษาระดับอุณหภูมิและความชื้นได้อย่างแม่นยำ ช่วยลดเวลาและต้นทุนในการดูแล ได้รับการประเมินประสิทธิภาพระดับ "ดี" จากทั้งผู้เชี่ยวชาญและเกษตรกรผู้ใช้งานจริง
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative">
+                    <div class="absolute inset-0 bg-primary/10 transform translate-x-4 translate-y-4 rounded-2xl"></div>
+                    <img src="images/img_20.png" alt="System Architecture" class="relative z-10 rounded-2xl shadow-xl w-full border border-gray-200 bg-white p-2" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop'">
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">ระเบียบวิธีวิจัยและสถาปัตยกรรม <br><span class="text-primary">(Methodology)</span></h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                        การออกแบบระบบควบคุมตู้เลี้ยงจิ้งหรีดอัตโนมัติมุ่งเน้นความแม่นยำและการใช้งานที่ง่ายสำหรับเกษตรกร โดยบูรณาการฮาร์ดแวร์และซอฟต์แวร์เข้าด้วยกัน
+                    </p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full shadow flex items-center justify-center text-primary flex-shrink-0 border border-gray-100">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg">หน่วยประมวลผลหลัก</h4>
+                                <p class="text-gray-600">ใช้บอร์ดไมโครคอนโทรลเลอร์ NodeMCU ESP8266 เป็นศูนย์กลางการควบคุมและเชื่อมต่อเครือข่ายอินเทอร์เน็ต</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full shadow flex items-center justify-center text-primary flex-shrink-0 border border-gray-100">
+                                <i class="fa-solid fa-temperature-high"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg">เซนเซอร์และระบบควบคุม</h4>
+                                <p class="text-gray-600">โมดูล DHT11 วัดอุณหภูมิและความชื้น สั่งการเปิด-ปิดพัดลมระบายอากาศและหลอดไฟอินฟราเรดผ่านโมดูลรีเลย์</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full shadow flex items-center justify-center text-primary flex-shrink-0 border border-gray-100">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg">การแสดงผลแบบ Real-time</h4>
+                                <p class="text-gray-600">เชื่อมต่อและแสดงผลข้อมูลสถานะตู้เลี้ยงแบบเรียลไทม์ผ่านแอปพลิเคชัน Blynk บนสมาร์ตโฟน</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Results Section -->
+    <section id="results" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">ผลการวิจัย (Key Results)</h2>
+                <p class="text-gray-600 text-lg">ความสำเร็จในการนำเทคโนโลยีไปใช้งานจริงในพื้นที่ชุมชน</p>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Result 1 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 overflow-hidden bg-gray-200 relative">
+                        <img src="images/img_23.jpeg" alt="System Testing" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600&auto=format&fit=crop'">
+                        <div class="absolute top-4 right-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">ผลการทำงาน</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">ควบคุมสภาพแวดล้อมแม่นยำ</h3>
+                        <p class="text-gray-600 mb-4">ระบบสามารถควบคุมอุณหภูมิให้อยู่ในช่วง 25–35 องศาเซลเซียส และรักษาความชื้นได้อย่างเหมาะสมโดยอัตโนมัติตลอดเวลา</p>
+                    </div>
+                </div>
+
+                <!-- Result 2 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 overflow-hidden bg-gray-200 relative">
+                        <img src="images/img_37.jpeg" alt="Expert Evaluation Graph" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop'">
+                        <div class="absolute top-4 right-4 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">ระดับดีมาก</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-3xl font-black text-gray-900">4.47</span>
+                            <span class="text-gray-500">/ 5.00</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">ประสิทธิภาพระบบ (ผู้เชี่ยวชาญ)</h3>
+                        <p class="text-gray-600">ผลการประเมินประสิทธิภาพโดยรวมจากผู้เชี่ยวชาญ 3 ท่าน อยู่ในระดับ "ดี" (S.D. = 0.54) ระบบทำงานเสถียรและตอบสนองไว</p>
+                    </div>
+                </div>
+
+                <!-- Result 3 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 overflow-hidden bg-gray-200 relative">
+                        <img src="images/img_38.jpeg" alt="Farmer Satisfaction" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1605000797499-95a51c5269ae?q=80&w=600&auto=format&fit=crop'">
+                        <div class="absolute top-4 right-4 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">ระดับดีมาก</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-3xl font-black text-gray-900">4.49</span>
+                            <span class="text-gray-500">/ 5.00</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">ความพึงพอใจของเกษตรกร</h3>
+                        <p class="text-gray-600">จากการประเมินเกษตรกร 50 คน พบว่ามีความพึงพอใจในระดับ "ดี" ลดเวลาดูแล ลดต้นทุน และสามารถนำไปขยายผลได้จริง</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Researcher Profile Section -->
+    <section id="team" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold mb-4 text-white">คณะผู้วิจัย (Researchers)</h2>
+                <p class="text-gray-400">คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏบุรีรัมย์</p>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Researcher 1 -->
+                <div class="bg-gray-800 rounded-2xl p-8 text-center border border-gray-700 hover:border-primary/50 transition-colors">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-gray-700 mb-6 bg-gray-700">
+                        <img src="images/img_4.jpeg" alt="ผศ.ดร.เปรม อิงคเวชชากุล" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=Prem+Enkvetchakul&background=10B981&color=fff&size=128'">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">ผศ.ดร.เปรม อิงคเวชชากุล</h3>
+                    <p class="text-emerald-400 text-sm font-medium mb-4">หัวหน้าโครงการ / ผู้ดำเนินการวิจัย</p>
+                    <p class="text-gray-400 text-sm mb-6 line-clamp-3">
+                        อาจารย์ประจำสาขาวิชาเทคโนโลยีสารสนเทศ คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏบุรีรัมย์
+                    </p>
+                    <div class="flex flex-col gap-2 text-sm text-gray-300">
+                        <a href="mailto:prem.ev@bru.ac.th" class="hover:text-white transition"><i class="fa-solid fa-envelope mr-2"></i> prem.ev@bru.ac.th</a>
+                        <span><i class="fa-solid fa-phone mr-2"></i> 083-337-3537</span>
+                    </div>
+                </div>
+
+                <!-- Researcher 2 -->
+                <div class="bg-gray-800 rounded-2xl p-8 text-center border border-gray-700 hover:border-primary/50 transition-colors">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-gray-700 mb-6 bg-gray-700">
+                        <img src="images/img_1.png" alt="นายกิตติคุณ บุญเกตุ" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=Kittikoon+Boonkate&background=3B82F6&color=fff&size=128'">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">นายกิตติคุณ บุญเกตุ</h3>
+                    <p class="text-emerald-400 text-sm font-medium mb-4">ผู้ร่วมดำเนินการวิจัย</p>
+                    <p class="text-gray-400 text-sm mb-6 line-clamp-3">
+                        รองคณบดีฝ่ายพัฒนานักศึกษา สาขาวิชาสถิติและวิทยาการสารสนเทศ คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏบุรีรัมย์
+                    </p>
+                    <div class="flex flex-col gap-2 text-sm text-gray-300">
+                        <a href="mailto:kittikoon.bk@bru.ac.th" class="hover:text-white transition"><i class="fa-solid fa-envelope mr-2"></i> kittikoon.bk@bru.ac.th</a>
+                        <span><i class="fa-solid fa-phone mr-2"></i> 044-611221</span>
+                    </div>
+                </div>
+
+                <!-- Researcher 3 -->
+                <div class="bg-gray-800 rounded-2xl p-8 text-center border border-gray-700 hover:border-primary/50 transition-colors">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-gray-700 mb-6 bg-gray-700">
+                        <img src="images/img_2.jpeg" alt="อ.ดร.กรกช ศิลปกอบ" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=Korakoch+Silpakob&background=8B5CF6&color=fff&size=128'">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">อ.ดร.กรกช ศิลปกอบ</h3>
+                    <p class="text-emerald-400 text-sm font-medium mb-4">ผู้ร่วมดำเนินการวิจัย</p>
+                    <p class="text-gray-400 text-sm mb-6 line-clamp-3">
+                        อาจารย์ประจำกลุ่มวิชาทดสอบและวิจัยการศึกษา คณะครุศาสตร์ มหาวิทยาลัยราชภัฏบุรีรัมย์
+                    </p>
+                    <div class="flex flex-col gap-2 text-sm text-gray-300">
+                        <a href="mailto:korakoch.sk@bru.ac.th" class="hover:text-white transition"><i class="fa-solid fa-envelope mr-2"></i> korakoch.sk@bru.ac.th</a>
+                        <span><i class="fa-solid fa-phone mr-2"></i> 044-611221</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-bug text-primary text-xl"></i>
+                        <span class="font-bold text-white text-xl">Smart Cricket Farm</span>
+                    </div>
+                    <p class="text-sm">
+                        งานวิจัย: การประยุกต์ใช้เทคโนโลยีอินเทอร์เน็ตของสรรพสิ่ง ในการพัฒนาตู้เลี้ยงจิ้งหรีดอัตโนมัติ สำหรับกลุ่มเกษตรกร ชุมชนบ้านหนองใหญ่ ตำบลหนองใหญ่ อำเภอสตึก จังหวัดบุรีรัมย์ (เลขที่สัญญา 100/2568)
+                    </p>
+                </div>
+                <div class="md:text-right">
+                    <p class="text-sm font-bold text-white mb-2">สนับสนุนและดำเนินการโดย</p>
+                    <p class="text-sm">คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏบุรีรัมย์</p>
+                    <p class="text-sm">ปี พ.ศ. 2568</p>
+                    <p class="text-sm mt-4">&copy; 2025 All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('bg-white/90', 'bg-white');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('bg-white', 'bg-white/90');
+            }
+        });
+    </script>
+</body>
+</html>
